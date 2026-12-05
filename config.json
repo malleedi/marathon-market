@@ -1,0 +1,9 @@
+{
+  "nyrrUrl": "https://fundraisers.nyrr.org/reshmasai-malleedi",
+  "goal": 500,
+  "startingTotal": 951,
+  "manualRaised": null,
+  "customRegex": null,
+  "refreshSeconds": 10,
+  "port": 3000
+}
