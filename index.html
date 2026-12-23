@@ -713,36 +713,47 @@ function setProgress(raised){
   $('goalTxt').textContent = raised >= goal ? 'Goal reached! Thank you!' : 'of ' + fmt(goal) + ' goal';
 }
 
-let base = 0, extra = 0, history = [], needsPin = false, serverOk = false, staticMode = false;
+let extra = 0, history = [], needsPin = false, serverOk = false, staticMode = false;
+let manualQueue = Promise.resolve(), manualPending = 0;
 const money = n => Math.round(n * 100) / 100;
+const runManual = fn => {
+  manualPending++;
+  const p = manualQueue.then(() => fn()).finally(() => { manualPending--; });
+  manualQueue = p.catch(() => {});
+  return p;
+};
 
 // No server (GitHub Pages, or opening the file directly)? Then the adder saves in this browser instead.
 function loadLocal(){ try { const m = JSON.parse(localStorage.getItem('mm_manual') || '{}'); extra = +m.extra || 0; history = Array.isArray(m.history) ? m.history : []; } catch(e){ extra = 0; history = []; } }
 function saveLocal(){ try { localStorage.setItem('mm_manual', JSON.stringify({ extra, history })); return true; } catch(e){ return false; } }
-function useStatic(){ if (!staticMode){ staticMode = true; loadLocal(); } base = 0; setProgress(extra); updateAdmin(); }
+function useStatic(){ if (!staticMode){ staticMode = true; loadLocal(); } setProgress(extra); updateAdmin(); }
 function localPost(action, amount){
   const n = parseFloat(amount);
   if (action === 'add' && isFinite(n) && n > 0){ extra = money(extra + n); history = [...history, n].slice(-50); }
   else if (action === 'undo' && history.length){ const last = history[history.length - 1]; history = history.slice(0, -1); extra = Math.max(0, money(extra - last)); }
   else return;
   $('adminMsg').textContent = saveLocal() ? '' : 'This browser would not save it (private window?).';
-  setProgress(base + extra); updateAdmin();
+  setProgress(extra); updateAdmin();
 }
 
 function applyServer(d){
   serverOk = true;
-  if (d.raised !== null) base = Math.max(0, d.raised - (d.startingTotal || 0));
-  extra = d.extra || 0; history = d.history || []; needsPin = !!d.needsPin;
-  setProgress(base + extra); updateAdmin();
+  needsPin = !!d.needsPin;
+  if (manualPending) return;
+  goal = d.goal || goal;
+  extra = d.extra || 0;
+  history = d.history || [];
+  setProgress(extra);
+  updateAdmin();
 }
 async function refresh(){
-  let wait = 60000;
+  let wait = 5000;
   try{
     if (demo !== null){ setProgress(parseFloat(demo) || 0); return; }
     const d = await (await fetch('/api/progress')).json();
-    goal = d.goal || goal; wait = 5000;   // check every 5s so a second device's donations show up quickly
+    wait = (d.refreshSeconds || 5) * 1000;
     applyServer(d);
-    $('status').textContent = d.raised === null ? (d.error || 'Waiting for fundraising total') : '';
+    $('status').textContent = '';
   }catch(e){
     if (!serverOk){ useStatic(); $('status').textContent = ''; }
     else $('status').textContent = 'Offline: showing last total';
@@ -750,20 +761,51 @@ async function refresh(){
   setTimeout(refresh, wait);
 }
 
-// ---- manual donation adder (cash, Venmo, anything not on the NYRR page) ----
+// ---- manual donation adder ----
+function optimisticManual(action, amount){
+  const n = parseFloat(amount);
+  const snap = { extra, history: history.slice() };
+  if (action === 'add' && isFinite(n) && n > 0){
+    extra = money(extra + n);
+    history = [...history, n].slice(-50);
+  } else if (action === 'undo' && history.length){
+    extra = Math.max(0, money(extra - history[history.length - 1]));
+    history = history.slice(0, -1);
+  } else return null;
+  setProgress(extra);
+  updateAdmin();
+  return snap;
+}
 async function post(action, amount){
-  const say = t => { $('adminMsg').textContent = t; };
-  if (!serverOk || staticMode){ localPost(action, amount); return; }
-  try{
-    const r = await fetch('/api/manual', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-pin': $('pinIn').value }, body: JSON.stringify({ action, amount }) });
-    let d = null; try { d = await r.json(); } catch(e){}
-    if (r.status === 404 || !d){ say('The server is out of date. Stop it (Ctrl+C), replace server.js with the new one, and run node server.js again.'); return; }
-    if (!r.ok){ say(d.error || 'Could not save'); return; }
-    say(''); extra = d.extra; history = d.history; setProgress(base + extra); updateAdmin();
-  }catch(e){ say('The server stopped. Restart it with node server.js.'); }
+  return runManual(async () => {
+    const say = t => { $('adminMsg').textContent = t; };
+    if (!serverOk || staticMode){ localPost(action, amount); return; }
+    const snap = optimisticManual(action, amount);
+    if (!snap && action !== 'set') return;
+    try{
+      const r = await fetch('/api/manual', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-pin': $('pinIn').value }, body: JSON.stringify({ action, amount }) });
+      let d = null; try { d = await r.json(); } catch(e){}
+      if (r.status === 404 || !d){
+        if (snap){ extra = snap.extra; history = snap.history; setProgress(extra); updateAdmin(); }
+        say('The server is out of date. Stop it (Ctrl+C), replace server.js with the new one, and run node server.js again.');
+        return;
+      }
+      if (!r.ok){
+        if (snap){ extra = snap.extra; history = snap.history; setProgress(extra); updateAdmin(); }
+        say(d.error || 'Could not save');
+        return;
+      }
+      say(''); extra = d.extra; history = d.history; setProgress(extra); updateAdmin();
+    }catch(e){
+      if (snap){ extra = snap.extra; history = snap.history; setProgress(extra); updateAdmin(); }
+      say('The server stopped. Restart it with node server.js.');
+    }
+  });
 }
 function updateAdmin(){
-  $('adminTotal').textContent = staticMode ? 'Total so far: ' + fmt(extra) + ' (saved on this device)' : 'Added by hand: ' + fmt(extra) + '. Page total: ' + fmt(base + extra);
+  $('adminTotal').textContent = staticMode
+    ? 'Total so far: ' + fmt(extra) + ' (this device only)'
+    : 'Total so far: ' + fmt(extra);
   $('undo').disabled = !history.length; $('pinRow').hidden = !needsPin;
 }
 function toggleAdmin(){ const a = $('admin'); a.hidden = !a.hidden; if (!a.hidden) $('adminMsg').textContent = ''; }
@@ -783,10 +825,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
   setTimeout(() => { flag(stallSvg(), 'twinkle', 2600); setInterval(() => flag(stallSvg(), 'twinkle', 2600), 10000); }, 4000);
   setTimeout(() => { flag($('qr'), 'shine', 1700); setInterval(() => flag($('qr'), 'shine', 1700), 20000); }, 9000);
 }
-// testing: press D to pretend a $26 donation just came in
+// testing: press D to add $26 like the admin +$26 button (persists via server or localStorage)
 addEventListener('keydown', e => {
   if (/INPUT|TEXTAREA/.test(e.target.tagName)) return;
-  if (e.key === 'd' || e.key === 'D') setProgress(target + 26);
+  if (e.key === 'd' || e.key === 'D') post('add', 26);
   if (e.key === 'g' || e.key === 'G'){ goalOn = true; stallSvg().classList.add('goal-on'); goalParty(); }
   if (e.key === 'a' || e.key === 'A') toggleAdmin();
 });
