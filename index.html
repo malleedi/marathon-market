@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reshmasai's Very Merry Marathon Market</title>
+<title>Reshmasai's Very Merry Marathon Market!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Figtree:wght@500;700&family=Gaegu:wght@700&display=swap" rel="stylesheet">
@@ -46,11 +46,33 @@ body{font-family:"Figtree",system-ui,sans-serif;color:var(--navy);background:var
 @keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(20deg)}}
 /* donation effects: Rudolph, elves, snowman head */
 .qr-wrap{position:relative;width:min(100%,44vh)}
-.qr{z-index:1}
+.bgsnowman{position:absolute;left:100%;bottom:3%;width:11vh;height:17.4vh;z-index:0;pointer-events:none;transform-origin:50% 100%;transform:translateX(-100%)}
+.bgsnowman svg{display:block;width:100%;height:100%;overflow:visible}
+body.fx-snowpeek .bgsnowman{animation:snowhop 5.4s linear both}
+@keyframes snowhop{
+  0%{transform:translate(-100%,0) scale(1,1)}
+  8%{transform:translate(-100%,0) scale(1.06,.88);animation-timing-function:ease-out}
+  16%{transform:translate(-62%,-7vh) scale(.96,1.07);animation-timing-function:ease-in}
+  24%{transform:translate(-18%,0) scale(1.07,.88);animation-timing-function:ease-out}
+  34%{transform:translate(28%,-7vh) scale(.96,1.07);animation-timing-function:ease-in}
+  42%{transform:translate(64%,0) scale(1.07,.88);animation-timing-function:ease-out}
+  52%{transform:translate(calc(100% + 3vw),-7vh) scale(.96,1.07);animation-timing-function:ease-in}
+  60%{transform:translate(calc(100% + 6vw),0) scale(1.07,.88);animation-timing-function:ease-out}
+  70%{transform:translate(calc(100% + 10vw),-7vh) scale(.96,1.07);animation-timing-function:ease-in}
+  78%{transform:translate(calc(100% + 14vw),0) scale(1.07,.88);animation-timing-function:ease-out}
+  88%{transform:translate(calc(100% + 20vw),-7vh) scale(.96,1.07);animation-timing-function:ease-in}
+  100%{transform:translate(calc(100% + 32vw),0) scale(1,1)}
+}
+.qr{z-index:1;overflow:hidden}
+.qr::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%);transform:translateX(-110%)}
+.qr.shine::after{animation:sheen 1.4s ease-in-out}
+.qr.shine{animation:qrglow 1.4s ease-in-out}
+@keyframes sheen{0%{opacity:1;transform:translateX(-110%)}100%{opacity:1;transform:translateX(110%)}}
+@keyframes qrglow{50%{box-shadow:0 0 3.5vh 1vh rgba(255,210,122,.85),0 1.2vh 0 rgba(43,52,112,.18)}}
 .rudolph{position:absolute;left:0;bottom:4%;width:62%;z-index:0;pointer-events:none}
 .rflip{transform:scaleX(-1)}
 .rflip svg{display:block;width:100%;height:auto;overflow:visible}
-.rleg{animation:swing .28s ease-in-out infinite alternate;animation-play-state:paused}
+.rleg{animation:swing .28s ease-in-out -.14s infinite alternate;animation-play-state:paused}
 .rleg.rev{animation-direction:alternate-reverse}
 .halo{animation:halo .7s ease-in-out infinite alternate}
 @keyframes halo{from{opacity:.15}to{opacity:.65}}
@@ -69,22 +91,22 @@ body.fx-rudolph .rleg{animation-play-state:running}
   100%{transform:translate(-125vw,10.5vh)}
 }
 #fx{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
-.elf{position:absolute;top:0;width:10.1vh;height:18vh;transform:translateY(-24vh)}
-.elf::before{content:"";position:absolute;left:50%;bottom:calc(100% - .6vh);width:.3vh;height:110vh;background:#8c4a2a;transform:translateX(-50%)}
+.elf{position:absolute;top:0;width:10.1vh;height:20.3vh;transform:translateY(-26vh)}
+.elf::before{content:"";position:absolute;left:50%;bottom:100%;width:.43vh;height:110vh;background:#8c4a2a;transform:translateX(-50%)}
 .elf svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 0;animation:dangle 1.1s ease-in-out infinite alternate}
 .elf.e2{animation-delay:.35s}.dgift.d2{animation-delay:.35s}
 @keyframes dangle{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-body.fx-elves .elf{animation:elfdrop 6.4s both}
+body.fx-elves .elf:not(.pk){animation:elfdrop 6.4s both}
 body.fx-elves .elf.e2{animation-delay:.35s}
 body.fx-elves .held{animation:hold 6.4s both}
 body.fx-elves .elf.e2 .held{animation-delay:.35s}
 body.fx-elves .dgift{animation:giftfall 6.4s both}
 body.fx-elves .dgift.d2{animation-delay:.35s}
-@keyframes elfdrop{0%{transform:translateY(-24vh)}16%{transform:translateY(53vh)}19%{transform:translateY(50.5vh)}22%,70%{transform:translateY(52vh)}90%,100%{transform:translateY(-24vh)}}
+@keyframes elfdrop{0%{transform:translateY(-26vh)}16%{transform:translateY(51vh)}19%{transform:translateY(48.5vh)}22%,70%{transform:translateY(50vh)}90%,100%{transform:translateY(-26vh)}}
 @keyframes hold{0%,25.9%{opacity:1}26%,100%{opacity:0}}
-.dgift{position:absolute;top:62.1vh;width:3.46vh;height:3.75vh;opacity:0}
+.dgift{position:absolute;top:65.54vh;width:3.17vh;height:3.6vh;opacity:0}
 .dgift svg{display:block;width:100%;height:100%;overflow:visible}
-@keyframes giftfall{0%,25.9%{opacity:0;transform:translateY(0)}26%{opacity:1;transform:translateY(0)}34%{transform:translateY(11vh)}37%{transform:translateY(9.6vh)}40%{transform:translateY(11vh)}85%{opacity:1;transform:translateY(11vh)}100%{opacity:0;transform:translateY(11vh)}}
+@keyframes giftfall{0%,25.9%{opacity:0;transform:translateY(0)}26%{opacity:1;transform:translateY(0)}34%{transform:translateY(8.4vh)}37%{transform:translateY(7.3vh)}40%{transform:translateY(8.4vh)}85%{opacity:1;transform:translateY(8.4vh)}100%{opacity:0;transform:translateY(8.4vh)}}
 .snowhead{position:absolute;left:0;top:63.5vh;width:14vh;height:14vh;display:none}
 .snowhead svg{display:block;width:100%;height:100%}
 /* idle peeks: gentle, no shaking */
@@ -92,9 +114,55 @@ body.fx-elves .dgift.d2{animation-delay:.35s}
 @keyframes vpeek{0%{transform:translateY(130px)}16%{transform:translateY(46px)}28%{transform:translateY(42px) rotate(-5deg)}48%{transform:translateY(42px) rotate(5deg)}68%{transform:translateY(42px) rotate(0)}84%{transform:translateY(46px)}100%{transform:translateY(130px)}}
 body.fx-rpeek .rudolph{animation:rpeek 4.8s ease-in-out both}
 @keyframes rpeek{0%{transform:translate(0,0)}14%{transform:translate(-31%,0)}22%{transform:translate(-29%,-4%)}34%{transform:translate(-30%,1%)}46%{transform:translate(-29%,-3%)}58%{transform:translate(-30%,0)}72%{transform:translate(-31%,0)}90%,100%{transform:translate(0,0)}}
-.bulb-glow{animation:twinkle 2.6s ease-in-out infinite}
-.bulb-glow:nth-child(2n){animation-delay:.8s}.bulb-glow:nth-child(3n){animation-delay:1.5s}
-@keyframes twinkle{50%{opacity:.55}}
+/* idle: sneaky elf + hopping snowman */
+body.fx-elfpeek .elf.pk{animation:elfsneak 5.8s ease-in-out both}
+@keyframes elfsneak{0%{transform:translateY(-26vh)}12%{transform:translateY(-17vh)}22%{transform:translateY(-14vh)}38%{transform:translateY(0)}48%{transform:translateY(13vh)}78%{transform:translateY(13vh)}100%{transform:translateY(-26vh)}}
+/* manual donation adder */
+#adminToggle{position:fixed;left:1vw;bottom:1vh;z-index:80;width:5vh;height:5vh;min-width:36px;min-height:36px;border-radius:50%;border:0;background:var(--red);color:#fff;font:700 2.6vh/1 "Figtree",sans-serif;opacity:.18;cursor:pointer}
+#adminToggle:hover,#adminToggle:focus-visible{opacity:1}
+#admin{position:fixed;left:1vw;bottom:7vh;z-index:80;width:min(250px,92vw);padding:12px;background:var(--cream);border:3px solid var(--red);border-radius:12px;box-shadow:0 8px 24px rgba(43,52,112,.3);color:var(--navy);display:grid;grid-template-columns:minmax(0,1fr);gap:8px;font-size:14px}
+#admin[hidden],#adminToggle[hidden]{display:none}
+#admin .arow{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#admin .arow{min-width:0}
+#admin .quick button{flex:1 1 0;min-width:0;padding-inline:4px}
+#admin button,#admin input{font:inherit;padding:6px 8px;border-radius:8px;border:2px solid var(--wood);background:#fff;color:var(--navy)}
+#admin button{cursor:pointer;font-weight:700}
+#admin button:hover{background:#f1e3c4}
+#admin button:disabled{opacity:.45;cursor:default}
+#admin input{flex:1 1 0;width:0;min-width:0}
+#admin button{white-space:nowrap}
+#closeAdmin{padding:2px 10px;font-size:20px;line-height:1}
+#adminMsg{min-height:1.2em;color:var(--red);font-weight:700}
+#admin [hidden]{display:none}
+/* goal celebration ($500): confetti, everyone comes out to wave */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
+.vendor{transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+.goal-on .vendor{transform:translateY(0)}
+.goal-on .wave{animation:wave .4s ease-in-out infinite alternate}
+body.goal-party .rudolph{animation:rparty 15s ease-in-out both}
+body.goal-party .rflip svg{transform-origin:50% 100%;animation:rjoy .45s ease-in-out .9s infinite alternate}
+@keyframes rparty{0%{transform:translate(0,0)}5%{transform:translate(-52%,-5vh)}9%{transform:translate(-108%,10.5vh)}91%{transform:translate(-108%,10.5vh)}96%{transform:translate(-55%,-4vh)}100%{transform:translate(0,0)}}
+@keyframes rjoy{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-1.6vh) rotate(4deg)}}
+body.goal-party .elf:not(.pk){animation:elfparty 15s both}
+body.goal-party .elf.e2{animation-name:elfparty2;animation-delay:.4s}
+body.goal-party .earm{animation:ewave .35s ease-in-out 1.4s infinite alternate}
+@keyframes elfparty{0%{transform:translateY(-26vh)}7%{transform:translateY(51vh)}9%{transform:translateY(48.5vh)}11%,90%{transform:translateY(50vh)}100%{transform:translateY(-26vh)}}
+@keyframes elfparty2{0%{transform:translateY(-26vh)}7%{transform:translateY(33vh)}9%{transform:translateY(30vh)}11%,90%{transform:translateY(31vh)}100%{transform:translateY(-26vh)}}
+@keyframes ewave{from{transform:rotate(-22deg)}to{transform:rotate(-50deg)}}
+.partyman{position:absolute;display:none;top:60.1vh;width:11vh;height:17.4vh;transform-origin:50% 100%}
+.partyman svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%}
+.partyman.show{display:block;animation:pmrise .6s cubic-bezier(.3,1.5,.5,1) both}
+.partyman.show svg{animation:pmsway 1.6s ease-in-out .6s infinite alternate}
+.partyman.leave{display:block;animation:pmleave .5s ease-in both}
+@keyframes pmrise{from{transform:scale(.6,.15)}to{transform:scale(1,1)}}
+@keyframes pmsway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes pmleave{to{transform:scale(.6,.05);opacity:0}}
+.bulb-glow{transform-box:fill-box;transform-origin:center}
+.twinkle .bulb-glow{animation:sparkle 1.5s ease-in-out both}
+.twinkle .bulb-glow:nth-child(1){animation-delay:0.00s}.twinkle .bulb-glow:nth-child(2){animation-delay:0.16s}.twinkle .bulb-glow:nth-child(3){animation-delay:0.32s}.twinkle .bulb-glow:nth-child(4){animation-delay:0.48s}.twinkle .bulb-glow:nth-child(5){animation-delay:0.64s}.twinkle .bulb-glow:nth-child(6){animation-delay:0.80s}.twinkle .bulb-glow:nth-child(7){animation-delay:0.96s}
+.twinkle .glights{animation:glit 1.8s linear both}
+@keyframes sparkle{0%,100%{opacity:1;transform:scale(1);filter:none}22%{opacity:.3;transform:scale(.9)}44%{opacity:1;transform:scale(1.5);filter:drop-shadow(0 0 7px #fff6c2)}66%{opacity:.45;transform:scale(1)}82%{opacity:1;transform:scale(1.25);filter:drop-shadow(0 0 5px #fff6c2)}}
+@keyframes glit{0%,100%{stroke-opacity:1}15%{stroke-opacity:.25}30%{stroke-opacity:1}45%{stroke-opacity:.25}60%{stroke-opacity:1}75%{stroke-opacity:.3}90%{stroke-opacity:1}}
 
 /* right: QR */
 .give{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;text-align:center;min-height:0}
@@ -130,13 +198,14 @@ body.fx-rpeek .rudolph{animation:rpeek 4.8s ease-in-out both}
 .status{position:fixed;right:1vw;bottom:.4vh;font-size:.75rem;opacity:.6;z-index:60}
 
 @media (max-aspect-ratio:1/1){
-  html,body{overflow:auto}.screen{grid-template-columns:1fr;height:auto;min-height:100%}.give{padding:3vh 0}
+  html,body{overflow:auto;overflow-x:hidden}.screen{grid-template-columns:1fr;height:auto;min-height:100%}.give{padding:3vh 0}
 }
-@media (prefers-reduced-motion:reduce){.bulb-glow,.santa .run,.limb,.fill,.celebrate .shake,.vendor-on .wave,.rleg,.elf svg{animation:none}.fill,.santa{transition:none}}
+@media (prefers-reduced-motion:reduce){.bulb-glow,.santa .run,.limb,.fill,.celebrate .shake,.vendor-on .wave,.rleg,.elf svg,.bgsnowman,.goal-on .wave,.rflip svg,.earm,.partyman svg{animation:none}.fill,.santa{transition:none}}
 </style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
 <div class="ground back"></div><div class="ground"></div>
 
 <main class="screen">
@@ -193,7 +262,7 @@ body.fx-rpeek .rudolph{animation:rpeek 4.8s ease-in-out both}
       <line x1="200" y1="436" x2="800" y2="436" stroke="#1f9d8a" stroke-width="52"/>
       <line x1="196" y1="418" x2="804" y2="418" stroke="#2bb39e" stroke-width="40" stroke-dasharray="0 30"/>
       <line x1="196" y1="454" x2="804" y2="454" stroke="#178a78" stroke-width="40" stroke-dasharray="0 30"/>
-      <polyline points="200,428 240,452 280,428 320,452 360,428 400,452 440,428 480,452 520,428 560,452 600,428 640,452 680,428 720,452 760,428 800,452" stroke="#fff" stroke-width="5" stroke-dasharray="0 11"/>
+      <polyline class="glights" points="200,428 240,452 280,428 320,452 360,428 400,452 440,428 480,452 520,428 560,452 600,428 640,452 680,428 720,452 760,428 800,452" stroke="#fff" stroke-width="5" stroke-dasharray="0 11"/>
     </g>
 
     </g>
@@ -278,7 +347,7 @@ body.fx-rpeek .rudolph{animation:rpeek 4.8s ease-in-out both}
     <rect x="312" y="684" width="388" height="152" rx="14" fill="#f7edd6" stroke="#c4423a" stroke-width="6"/>
     <g fill="#c9b690"><circle cx="326" cy="698" r="3.5"/><circle cx="686" cy="698" r="3.5"/><circle cx="326" cy="822" r="3.5"/><circle cx="686" cy="822" r="3.5"/></g>
     <g class="hand" text-anchor="middle" fill="#5a2d1b">
-      <text x="506" y="722" font-size="31">Choose any 3 magnets</text>
+      <text x="506" y="722" font-size="31">Choose any 2 magnets</text>
       <text x="506" y="754" font-size="31">for a suggested donation</text>
       <text x="506" y="798" font-size="31">price of <tspan fill="#c4423a" font-size="52">$26</tspan></text>
       <text x="506" y="826" font-size="22" fill="#2b3470">(more is always appreciated!)</text>
@@ -295,7 +364,7 @@ body.fx-rpeek .rudolph{animation:rpeek 4.8s ease-in-out both}
       <polygon points="215,540 160,645 270,645" fill="#1f9d8a"/>
       <polygon points="215,600 142,735 288,735" fill="#22a893"/>
       <polygon points="215,670 122,822 308,822" fill="#1f9d8a"/>
-      <polyline points="190,615 240,630 175,665 255,690 160,730 270,760 135,800" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="0 10" stroke-linecap="round"/>
+      <polyline class="glights" points="190,615 240,630 175,665 255,690 160,730 270,760 135,800" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="0 10" stroke-linecap="round"/>
       <circle cx="215" cy="530" r="12" fill="#f0b73e"/>
       <circle cx="185" cy="650" r="8" fill="#e8644f"/><circle cx="245" cy="705" r="8" fill="#f0b73e"/>
       <circle cx="170" cy="760" r="8" fill="#6f7fd1"/><circle cx="262" cy="780" r="8" fill="#e8644f"/><circle cx="215" cy="590" r="7" fill="#f2a0a8"/>
@@ -315,6 +384,22 @@ body.fx-rpeek .rudolph{animation:rpeek 4.8s ease-in-out both}
   <section class="give" aria-label="Donate">
     <h2>Scan to donate</h2>
     <div class="qr-wrap">
+      <div class="bgsnowman" aria-hidden="true"><svg viewBox="0 0 120 190">
+        <circle cx="60" cy="150" r="38" fill="#fff" stroke="#cfd8f3" stroke-width="2"/><path d="M86 124 Q104 150 86 176 Q94 150 86 124Z" fill="#e3e9fb"/>
+        <circle cx="60" cy="98" r="30" fill="#fff" stroke="#cfd8f3" stroke-width="2"/><path d="M82 78 Q94 98 80 118 Q86 98 82 78Z" fill="#e3e9fb"/>
+        <path d="M33 90 L5 74 M13 78 L9 64 M87 90 L115 74 M107 78 L111 64" fill="none" stroke="#8c4a2a" stroke-width="4" stroke-linecap="round"/>
+        <g fill="#2a2f3a"><circle cx="60" cy="90" r="3.6"/><circle cx="60" cy="104" r="3.6"/><circle cx="60" cy="118" r="3.6"/></g>
+        <g transform="translate(30 10) scale(.6)">
+          <circle cx="50" cy="50" r="48" fill="#fff" stroke="#cfd8f3" stroke-width="2"/>
+          <path d="M70 12 Q96 50 70 88 Q86 50 70 12Z" fill="#e3e9fb"/>
+          <rect x="30" y="-14" width="40" height="22" rx="3" fill="#2a2f3a"/><rect x="30" y="-4" width="40" height="5" fill="#c4423a"/><rect x="20" y="6" width="60" height="7" rx="3.5" fill="#2a2f3a"/>
+          <circle cx="36" cy="40" r="5" fill="#2a2f3a"/><circle cx="64" cy="40" r="5" fill="#2a2f3a"/>
+          <polygon points="46,49 46,60 82,54" fill="#f08a2b"/>
+          <circle cx="26" cy="54" r="6" fill="#f2a0a8" opacity=".6"/><circle cx="68" cy="62" r="5" fill="#f2a0a8" opacity=".5"/>
+          <g fill="#2a2f3a"><circle cx="30" cy="70" r="2.6"/><circle cx="38" cy="77" r="2.6"/><circle cx="48" cy="80" r="2.6"/><circle cx="58" cy="78" r="2.6"/><circle cx="67" cy="73" r="2.6"/></g>
+        </g>
+        <rect x="34" y="64" width="52" height="12" rx="6" fill="#c4423a"/><rect x="70" y="70" width="12" height="28" rx="4" fill="#c4423a"/>
+      </svg></div>
       <div class="rudolph" aria-hidden="true"><div class="rflip">
         <svg viewBox="0 -14 200 144">
           <g class="rleg rev" style="transform-origin:58px 92px"><line x1="58" y1="92" x2="56" y2="120" stroke="#8c4f2b" stroke-width="10" stroke-linecap="round"/><rect x="50" y="118" width="12" height="7" rx="3" fill="#3b2a2a"/></g>
@@ -388,44 +473,99 @@ body.fx-rpeek .rudolph{animation:rpeek 4.8s ease-in-out both}
   </section>
 </main>
 <div class="status" id="status"></div>
+<button id="adminToggle" aria-label="Donation controls">+</button>
+<div id="admin" hidden role="dialog" aria-label="Add a donation">
+  <div class="arow"><strong>Add a donation</strong><button id="closeAdmin" aria-label="Close">×</button></div>
+  <div id="adminTotal">Total so far: $0</div>
+  <div class="arow quick"><button data-add="26">+$26</button><button data-add="30">+$30</button><button data-add="50">+$50</button></div>
+  <div class="arow"><input id="customAmt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Other amount"><button id="addCustom">Add</button></div>
+  <div class="arow"><button id="undo">Undo last</button></div>
+  <div class="arow" id="pinRow" hidden><input id="pinIn" type="password" placeholder="PIN"></div>
+  <div id="adminMsg" role="status"></div>
+</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="legstripe" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="6" fill="#fff"/><rect width="8" height="3" fill="#c4423a"/></pattern></defs></svg>
 <div id="fx" aria-hidden="true">
-  <div class="elf e1" style="left:8vw"><svg viewBox="0 0 70 125">
-    <circle cx="35" cy="4" r="3.5" fill="none" stroke="#8c4a2a" stroke-width="2"/>
-    <path d="M19 30 Q22 12 36 5 Q48 14 51 30 Z" fill="#1f9d8a"/><circle cx="36" cy="5" r="4.5" fill="#fff"/>
-    <path d="M23 42 L9 35 L22 49Z M47 42 L61 35 L48 49Z" fill="#f2c9a5"/>
-    <circle cx="35" cy="43" r="13.5" fill="#f2c9a5"/>
-    <rect x="16" y="27" width="38" height="9" rx="4.5" fill="#fff"/>
-    <circle cx="30" cy="42" r="1.8" fill="#3b2a2a"/><circle cx="40" cy="42" r="1.8" fill="#3b2a2a"/>
-    <circle cx="26" cy="47" r="2.8" fill="#f2a0a8" opacity=".7"/><circle cx="44" cy="47" r="2.8" fill="#f2a0a8" opacity=".7"/>
-    <path d="M31 48 Q35 52 39 48" stroke="#3b2a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-    <rect x="26" y="90" width="8" height="22" fill="url(#legstripe)"/><rect x="36" y="90" width="8" height="22" fill="url(#legstripe)"/>
-    <ellipse cx="27" cy="115" rx="9" ry="4.5" fill="#f0b73e"/><ellipse cx="43" cy="115" rx="9" ry="4.5" fill="#f0b73e"/><circle cx="18" cy="112" r="2.6" fill="#f0b73e"/><circle cx="52" cy="112" r="2.6" fill="#f0b73e"/>
-    <rect x="22" y="56" width="26" height="36" rx="9" fill="#c4423a"/><rect x="22" y="86" width="26" height="6" fill="#fff"/>
-    <rect x="22" y="70" width="26" height="5" fill="#3b2a2a"/><rect x="31" y="69" width="8" height="7" rx="1.5" fill="#f0b73e"/>
-    <g stroke="#c4423a" stroke-width="8" stroke-linecap="round"><line x1="23" y1="62" x2="24" y2="82"/><line x1="47" y1="62" x2="46" y2="82"/></g>
-    <g class="held"><rect x="23" y="76" width="24" height="20" rx="2" fill="#f2a0a8"/><rect x="33" y="76" width="4" height="20" fill="#c4423a"/><rect x="23" y="84" width="24" height="4" fill="#c4423a"/><circle cx="32" cy="74" r="3.5" fill="#c4423a"/><circle cx="38" cy="74" r="3.5" fill="#c4423a"/></g>
-    <circle cx="25" cy="84" r="4.2" fill="#f2c9a5"/><circle cx="45" cy="84" r="4.2" fill="#f2c9a5"/>
+  <div class="elf e1" style="left:8vw"><svg viewBox="0 0 70 141">
+    <line x1="35" y1="0" x2="35" y2="14" stroke="#8c4a2a" stroke-width="3"/>
+    <path d="M47 78 Q64 50 39 13" fill="none" stroke="#c4423a" stroke-width="8" stroke-linecap="round"/>
+    <g class="earm" style="transform-origin:23px 78px"><path d="M23 78 Q6 50 31 13" fill="none" stroke="#c4423a" stroke-width="8" stroke-linecap="round"/><circle cx="31" cy="12" r="4.8" fill="#f2c9a5"/></g>
+    <circle cx="39" cy="12" r="4.8" fill="#f2c9a5"/>
+    <g transform="translate(0 16)">
+      <rect x="26" y="90" width="8" height="22" fill="url(#legstripe)"/><rect x="36" y="90" width="8" height="22" fill="url(#legstripe)"/>
+      <ellipse cx="27" cy="115" rx="9" ry="4.5" fill="#f0b73e"/><ellipse cx="43" cy="115" rx="9" ry="4.5" fill="#f0b73e"/><circle cx="18" cy="112" r="2.6" fill="#f0b73e"/><circle cx="52" cy="112" r="2.6" fill="#f0b73e"/>
+      <rect x="22" y="56" width="26" height="36" rx="9" fill="#c4423a"/><rect x="22" y="86" width="26" height="6" fill="#fff"/>
+      <rect x="22" y="70" width="26" height="5" fill="#3b2a2a"/><rect x="31" y="69" width="8" height="7" rx="1.5" fill="#f0b73e"/>
+      <path d="M19 30 Q22 12 36 5 Q48 14 51 30 Z" fill="#1f9d8a"/><circle cx="36" cy="5" r="4.5" fill="#fff"/>
+      <path d="M23 42 L9 35 L22 49Z M47 42 L61 35 L48 49Z" fill="#f2c9a5"/>
+      <circle cx="35" cy="43" r="13.5" fill="#f2c9a5"/>
+      <rect x="16" y="27" width="38" height="9" rx="4.5" fill="#fff"/>
+      <circle cx="30" cy="42" r="1.8" fill="#3b2a2a"/><circle cx="40" cy="42" r="1.8" fill="#3b2a2a"/>
+      <circle cx="26" cy="47" r="2.8" fill="#f2a0a8" opacity=".7"/><circle cx="44" cy="47" r="2.8" fill="#f2a0a8" opacity=".7"/>
+      <path d="M31 48 Q35 52 39 48" stroke="#3b2a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </g>
+    <g class="held"><path d="M46 90 Q57 98 55 109" fill="none" stroke="#8c4a2a" stroke-width="1.6"/>
+      <rect x="44" y="114" width="22" height="19" rx="2" fill="#f2a0a8"/><rect x="53" y="114" width="4" height="19" fill="#c4423a"/><rect x="44" y="121" width="22" height="4" fill="#c4423a"/><circle cx="52" cy="112" r="3.5" fill="#c4423a"/><circle cx="58" cy="112" r="3.5" fill="#c4423a"/></g>
   </svg></div>
-  <div class="elf e2" style="left:54vw"><svg viewBox="0 0 70 125">
-    <circle cx="35" cy="4" r="3.5" fill="none" stroke="#8c4a2a" stroke-width="2"/>
-    <path d="M19 30 Q22 12 36 5 Q48 14 51 30 Z" fill="#c4423a"/><circle cx="36" cy="5" r="4.5" fill="#fff"/>
-    <path d="M23 42 L9 35 L22 49Z M47 42 L61 35 L48 49Z" fill="#f2c9a5"/>
-    <circle cx="35" cy="43" r="13.5" fill="#f2c9a5"/>
-    <rect x="16" y="27" width="38" height="9" rx="4.5" fill="#fff"/>
-    <circle cx="30" cy="42" r="1.8" fill="#3b2a2a"/><circle cx="40" cy="42" r="1.8" fill="#3b2a2a"/>
-    <circle cx="26" cy="47" r="2.8" fill="#f2a0a8" opacity=".7"/><circle cx="44" cy="47" r="2.8" fill="#f2a0a8" opacity=".7"/>
-    <path d="M31 48 Q35 52 39 48" stroke="#3b2a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-    <rect x="26" y="90" width="8" height="22" fill="url(#legstripe)"/><rect x="36" y="90" width="8" height="22" fill="url(#legstripe)"/>
-    <ellipse cx="27" cy="115" rx="9" ry="4.5" fill="#f0b73e"/><ellipse cx="43" cy="115" rx="9" ry="4.5" fill="#f0b73e"/><circle cx="18" cy="112" r="2.6" fill="#f0b73e"/><circle cx="52" cy="112" r="2.6" fill="#f0b73e"/>
-    <rect x="22" y="56" width="26" height="36" rx="9" fill="#1f9d8a"/><rect x="22" y="86" width="26" height="6" fill="#fff"/>
-    <rect x="22" y="70" width="26" height="5" fill="#3b2a2a"/><rect x="31" y="69" width="8" height="7" rx="1.5" fill="#f0b73e"/>
-    <g stroke="#1f9d8a" stroke-width="8" stroke-linecap="round"><line x1="23" y1="62" x2="24" y2="82"/><line x1="47" y1="62" x2="46" y2="82"/></g>
-    <g class="held"><rect x="23" y="76" width="24" height="20" rx="2" fill="#6f7fd1"/><rect x="33" y="76" width="4" height="20" fill="#f0b73e"/><rect x="23" y="84" width="24" height="4" fill="#f0b73e"/><circle cx="32" cy="74" r="3.5" fill="#f0b73e"/><circle cx="38" cy="74" r="3.5" fill="#f0b73e"/></g>
-    <circle cx="25" cy="84" r="4.2" fill="#f2c9a5"/><circle cx="45" cy="84" r="4.2" fill="#f2c9a5"/>
+  <div class="elf e2" style="left:54vw"><svg viewBox="0 0 70 141">
+    <line x1="35" y1="0" x2="35" y2="14" stroke="#8c4a2a" stroke-width="3"/>
+    <path d="M47 78 Q64 50 39 13" fill="none" stroke="#1f9d8a" stroke-width="8" stroke-linecap="round"/>
+    <g class="earm" style="transform-origin:23px 78px"><path d="M23 78 Q6 50 31 13" fill="none" stroke="#1f9d8a" stroke-width="8" stroke-linecap="round"/><circle cx="31" cy="12" r="4.8" fill="#f2c9a5"/></g>
+    <circle cx="39" cy="12" r="4.8" fill="#f2c9a5"/>
+    <g transform="translate(0 16)">
+      <rect x="26" y="90" width="8" height="22" fill="url(#legstripe)"/><rect x="36" y="90" width="8" height="22" fill="url(#legstripe)"/>
+      <ellipse cx="27" cy="115" rx="9" ry="4.5" fill="#f0b73e"/><ellipse cx="43" cy="115" rx="9" ry="4.5" fill="#f0b73e"/><circle cx="18" cy="112" r="2.6" fill="#f0b73e"/><circle cx="52" cy="112" r="2.6" fill="#f0b73e"/>
+      <rect x="22" y="56" width="26" height="36" rx="9" fill="#1f9d8a"/><rect x="22" y="86" width="26" height="6" fill="#fff"/>
+      <rect x="22" y="70" width="26" height="5" fill="#3b2a2a"/><rect x="31" y="69" width="8" height="7" rx="1.5" fill="#f0b73e"/>
+      <path d="M19 30 Q22 12 36 5 Q48 14 51 30 Z" fill="#c4423a"/><circle cx="36" cy="5" r="4.5" fill="#fff"/>
+      <path d="M23 42 L9 35 L22 49Z M47 42 L61 35 L48 49Z" fill="#f2c9a5"/>
+      <circle cx="35" cy="43" r="13.5" fill="#f2c9a5"/>
+      <rect x="16" y="27" width="38" height="9" rx="4.5" fill="#fff"/>
+      <circle cx="30" cy="42" r="1.8" fill="#3b2a2a"/><circle cx="40" cy="42" r="1.8" fill="#3b2a2a"/>
+      <circle cx="26" cy="47" r="2.8" fill="#f2a0a8" opacity=".7"/><circle cx="44" cy="47" r="2.8" fill="#f2a0a8" opacity=".7"/>
+      <path d="M31 48 Q35 52 39 48" stroke="#3b2a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </g>
+    <g class="held"><path d="M46 90 Q57 98 55 109" fill="none" stroke="#8c4a2a" stroke-width="1.6"/>
+      <rect x="44" y="114" width="22" height="19" rx="2" fill="#6f7fd1"/><rect x="53" y="114" width="4" height="19" fill="#f0b73e"/><rect x="44" y="121" width="22" height="4" fill="#f0b73e"/><circle cx="52" cy="112" r="3.5" fill="#f0b73e"/><circle cx="58" cy="112" r="3.5" fill="#f0b73e"/></g>
   </svg></div>
-  <div class="dgift d1" style="left:calc(8vw + 3.3vh)"><svg viewBox="0 -6 24 26"><rect x="0" y="0" width="24" height="20" rx="2" fill="#f2a0a8"/><rect x="10" y="0" width="4" height="20" fill="#c4423a"/><rect x="0" y="8" width="24" height="4" fill="#c4423a"/><circle cx="9" cy="-2" r="3.5" fill="#c4423a"/><circle cx="15" cy="-2" r="3.5" fill="#c4423a"/></svg></div>
-  <div class="dgift d2" style="left:calc(54vw + 3.3vh)"><svg viewBox="0 -6 24 26"><rect x="0" y="0" width="24" height="20" rx="2" fill="#6f7fd1"/><rect x="10" y="0" width="4" height="20" fill="#f0b73e"/><rect x="0" y="8" width="24" height="4" fill="#f0b73e"/><circle cx="9" cy="-2" r="3.5" fill="#f0b73e"/><circle cx="15" cy="-2" r="3.5" fill="#f0b73e"/></svg></div>
+  <div class="elf pk" style="left:42vw"><svg viewBox="0 0 70 141">
+    <line x1="35" y1="0" x2="35" y2="14" stroke="#8c4a2a" stroke-width="3"/>
+    <path d="M47 78 Q64 50 39 13" fill="none" stroke="#1f9d8a" stroke-width="8" stroke-linecap="round"/>
+    <g class="earm" style="transform-origin:23px 78px"><path d="M23 78 Q6 50 31 13" fill="none" stroke="#1f9d8a" stroke-width="8" stroke-linecap="round"/><circle cx="31" cy="12" r="4.8" fill="#f2c9a5"/></g>
+    <circle cx="39" cy="12" r="4.8" fill="#f2c9a5"/>
+    <g transform="translate(0 16)">
+      <rect x="26" y="90" width="8" height="22" fill="url(#legstripe)"/><rect x="36" y="90" width="8" height="22" fill="url(#legstripe)"/>
+      <ellipse cx="27" cy="115" rx="9" ry="4.5" fill="#f0b73e"/><ellipse cx="43" cy="115" rx="9" ry="4.5" fill="#f0b73e"/><circle cx="18" cy="112" r="2.6" fill="#f0b73e"/><circle cx="52" cy="112" r="2.6" fill="#f0b73e"/>
+      <rect x="22" y="56" width="26" height="36" rx="9" fill="#1f9d8a"/><rect x="22" y="86" width="26" height="6" fill="#fff"/>
+      <rect x="22" y="70" width="26" height="5" fill="#3b2a2a"/><rect x="31" y="69" width="8" height="7" rx="1.5" fill="#f0b73e"/>
+      <path d="M19 30 Q22 12 36 5 Q48 14 51 30 Z" fill="#c4423a"/><circle cx="36" cy="5" r="4.5" fill="#fff"/>
+      <path d="M23 42 L9 35 L22 49Z M47 42 L61 35 L48 49Z" fill="#f2c9a5"/>
+      <circle cx="35" cy="43" r="13.5" fill="#f2c9a5"/>
+      <rect x="16" y="27" width="38" height="9" rx="4.5" fill="#fff"/>
+      <circle cx="30" cy="42" r="1.8" fill="#3b2a2a"/><circle cx="40" cy="42" r="1.8" fill="#3b2a2a"/>
+      <circle cx="26" cy="47" r="2.8" fill="#f2a0a8" opacity=".7"/><circle cx="44" cy="47" r="2.8" fill="#f2a0a8" opacity=".7"/>
+      <path d="M31 48 Q35 52 39 48" stroke="#3b2a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </g>
+    <g class="held"><path d="M46 90 Q57 98 55 109" fill="none" stroke="#8c4a2a" stroke-width="1.6"/>
+      <rect x="44" y="114" width="22" height="19" rx="2" fill="#6f7fd1"/><rect x="53" y="114" width="4" height="19" fill="#f0b73e"/><rect x="44" y="121" width="22" height="4" fill="#f0b73e"/><circle cx="52" cy="112" r="3.5" fill="#f0b73e"/><circle cx="58" cy="112" r="3.5" fill="#f0b73e"/></g>
+  </svg></div>
+  <div class="dgift d1" style="left:calc(8vw + 6.35vh)"><svg viewBox="0 -6 22 25"><rect x="0" y="0" width="22" height="19" rx="2" fill="#f2a0a8"/><rect x="9" y="0" width="4" height="19" fill="#c4423a"/><rect x="0" y="7" width="22" height="4" fill="#c4423a"/><circle cx="8" cy="-2" r="3.5" fill="#c4423a"/><circle cx="14" cy="-2" r="3.5" fill="#c4423a"/></svg></div>
+  <div class="dgift d2" style="left:calc(54vw + 6.35vh)"><svg viewBox="0 -6 22 25"><rect x="0" y="0" width="22" height="19" rx="2" fill="#6f7fd1"/><rect x="9" y="0" width="4" height="19" fill="#f0b73e"/><rect x="0" y="7" width="22" height="4" fill="#f0b73e"/><circle cx="8" cy="-2" r="3.5" fill="#f0b73e"/><circle cx="14" cy="-2" r="3.5" fill="#f0b73e"/></svg></div>
+  <div class="partyman" id="partyman"><svg viewBox="0 0 120 190">
+        <circle cx="60" cy="150" r="38" fill="#fff" stroke="#cfd8f3" stroke-width="2"/><path d="M86 124 Q104 150 86 176 Q94 150 86 124Z" fill="#e3e9fb"/>
+        <circle cx="60" cy="98" r="30" fill="#fff" stroke="#cfd8f3" stroke-width="2"/><path d="M82 78 Q94 98 80 118 Q86 98 82 78Z" fill="#e3e9fb"/>
+        <path d="M33 90 L5 74 M13 78 L9 64 M87 90 L115 74 M107 78 L111 64" fill="none" stroke="#8c4a2a" stroke-width="4" stroke-linecap="round"/>
+        <g fill="#2a2f3a"><circle cx="60" cy="90" r="3.6"/><circle cx="60" cy="104" r="3.6"/><circle cx="60" cy="118" r="3.6"/></g>
+        <g transform="translate(30 10) scale(.6)">
+          <circle cx="50" cy="50" r="48" fill="#fff" stroke="#cfd8f3" stroke-width="2"/>
+          <path d="M70 12 Q96 50 70 88 Q86 50 70 12Z" fill="#e3e9fb"/>
+          <rect x="30" y="-14" width="40" height="22" rx="3" fill="#2a2f3a"/><rect x="30" y="-4" width="40" height="5" fill="#c4423a"/><rect x="20" y="6" width="60" height="7" rx="3.5" fill="#2a2f3a"/>
+          <circle cx="36" cy="40" r="5" fill="#2a2f3a"/><circle cx="64" cy="40" r="5" fill="#2a2f3a"/>
+          <polygon points="46,49 46,60 82,54" fill="#f08a2b"/>
+          <circle cx="26" cy="54" r="6" fill="#f2a0a8" opacity=".6"/><circle cx="68" cy="62" r="5" fill="#f2a0a8" opacity=".5"/>
+          <g fill="#2a2f3a"><circle cx="30" cy="70" r="2.6"/><circle cx="38" cy="77" r="2.6"/><circle cx="48" cy="80" r="2.6"/><circle cx="58" cy="78" r="2.6"/><circle cx="67" cy="73" r="2.6"/></g>
+        </g>
+        <rect x="34" y="64" width="52" height="12" rx="6" fill="#c4423a"/><rect x="70" y="70" width="12" height="28" rx="4" fill="#c4423a"/>
+      </svg></div>
   <div class="snowhead" id="snowhead"><svg viewBox="0 0 100 100" overflow="visible">
     <circle cx="50" cy="50" r="48" fill="#fff" stroke="#cfd8f3" stroke-width="2"/>
     <path d="M70 12 Q96 50 70 88 Q86 50 70 12Z" fill="#e3e9fb"/>
@@ -462,35 +602,104 @@ function rollHead(){
   el.style.display = 'block';
   el.animate(frames, { duration: 5600, easing: 'linear' }).onfinish = () => { el.style.display = 'none'; };
 }
-// ---- idle peeks: every 15s Santa and Rudolph take turns peeking out; a donation always takes priority ----
+// ---- idle peeks: every 15s Santa, Rudolph, a sneaky elf and a hopping snowman take turns; a donation always takes priority ----
 const peekEvery = (parseFloat(new URLSearchParams(location.search).get('peek')) || 15) * 1000;
 let busy = false, idleTimer, busyTimer, idleTurn = 0;
 const stallSvg = () => document.querySelector('.stall svg');
 function scheduleIdle(ms){ clearTimeout(idleTimer); idleTimer = setTimeout(idlePeek, ms || peekEvery); }
 function stopIdle(){
-  clearTimeout(timers['vendor-peek']); clearTimeout(timers['fx-rpeek']);
-  stallSvg().classList.remove('vendor-peek'); document.body.classList.remove('fx-rpeek');
+  ['vendor-peek','fx-rpeek','fx-elfpeek','fx-snowpeek'].forEach(c => clearTimeout(timers[c]));
+  stallSvg().classList.remove('vendor-peek'); document.body.classList.remove('fx-rpeek','fx-elfpeek','fx-snowpeek');
 }
 function idlePeek(){
   if (!busy && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    if (idleTurn++ % 2 === 0) flag(stallSvg(), 'vendor-peek', 4300); else flag(document.body, 'fx-rpeek', 4900);
+    const turn = idleTurn++ % 4;
+    if (turn === 0){ if (!goalOn) flag(stallSvg(), 'vendor-peek', 4300); }
+    else if (turn === 1) flag(document.body, 'fx-rpeek', 4900);
+    else if (turn === 2) flag(document.body, 'fx-elfpeek', 6000);
+    else flag(document.body, 'fx-snowpeek', 5600);
   }
   scheduleIdle();
 }
 
+
+// ---- $500 goal party: confetti + everyone comes out to wave ----
+let goalOn = false, partyOn = false, partyTimer;
+const PARTY_MS = 15000;
+const confettiCanvas = $('confetti'), cctx = confettiCanvas.getContext('2d');
+let parts = [], craf = 0;
+function sizeConfetti(){ confettiCanvas.width = innerWidth; confettiCanvas.height = innerHeight; }
+sizeConfetti(); addEventListener('resize', sizeConfetti);
+const CCOLORS = ['#c4423a', '#f0b73e', '#1f9d8a', '#6f7fd1', '#f2a0a8', '#ffffff'];
+function addConfetti(kind, n){
+  for (let i = 0; i < n; i++){
+    const left = Math.random() < .5;
+    const p = { col: CCOLORS[(Math.random() * CCOLORS.length) | 0], w: 6 + Math.random() * 7, h: 3 + Math.random() * 5, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .35, t: Math.random() * 6.28, g: .32, term: 3 + Math.random() * 2.5 };
+    if (kind === 'cannon'){
+      p.x = left ? 0 : innerWidth; p.y = innerHeight * .95;
+      const sp = 10 + Math.random() * 11, ang = (45 + Math.random() * 35) * Math.PI / 180;
+      p.vx = (left ? 1 : -1) * Math.cos(ang) * sp * 1.4; p.vy = -Math.sin(ang) * sp;
+    } else { p.x = Math.random() * innerWidth; p.y = -12; p.vx = (Math.random() - .5) * 2; p.vy = 1 + Math.random() * 2; p.g = .05; }
+    parts.push(p);
+  }
+  if (!craf) craf = requestAnimationFrame(stepConfetti);
+}
+function stepConfetti(){
+  cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  parts = parts.filter(p => p.y < innerHeight + 30);
+  for (const p of parts){
+    p.vy = Math.min(p.vy + p.g, p.term); p.vx *= .985; p.t += .08; p.rot += p.vr;
+    p.x += p.vx + Math.sin(p.t) * .7; p.y += p.vy;
+    cctx.save(); cctx.translate(p.x, p.y); cctx.rotate(p.rot); cctx.scale(1, Math.cos(p.t * 1.7));
+    cctx.fillStyle = p.col; cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cctx.restore();
+  }
+  craf = parts.length ? requestAnimationFrame(stepConfetti) : 0;
+  if (!craf) cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+}
+function rollInSnowman(){
+  const el = $('snowhead'), pm = $('partyman'), d = innerHeight * .14, pw = innerHeight * .11;
+  const cxp = innerWidth * .46, dist = cxp + d / 2;
+  const turns = Math.max(1, Math.round(dist / (Math.PI * d))), deg = turns * 360, N = 30, frames = [];
+  for (let i = 0; i <= N; i++){
+    const t = i / N, e = 1 - Math.pow(1 - t, 2.2), hop = Math.abs(Math.sin(t * Math.PI * 6)) * innerHeight * .012 * (1 - t);
+    frames.push({ transform: `translate(${-d + dist * e}px, ${-hop}px) rotate(${deg * e}deg)` });
+  }
+  el.style.display = 'block';
+  el.animate(frames, { duration: 3200, easing: 'linear' }).onfinish = () => {
+    el.style.display = 'none';
+    pm.style.left = (cxp - pw / 2) + 'px'; pm.classList.remove('leave'); pm.classList.add('show');
+    setTimeout(() => { pm.classList.remove('show'); pm.classList.add('leave'); setTimeout(() => pm.classList.remove('leave'), 550); }, PARTY_MS - 3900);
+  };
+}
+function goalParty(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  stopIdle(); busy = true; partyOn = true; clearTimeout(idleTimer); clearTimeout(busyTimer);
+  flag(document.body, 'goal-party', PARTY_MS);
+  addConfetti('cannon', 110); setTimeout(() => addConfetti('cannon', 70), 1400); setTimeout(() => addConfetti('cannon', 70), 3200);
+  const drizzle = setInterval(() => addConfetti('top', 14), 350); setTimeout(() => clearInterval(drizzle), 9000);
+  rollInSnowman();
+  clearTimeout(partyTimer);
+  partyTimer = setTimeout(() => { partyOn = false; busy = false; scheduleIdle(); }, PARTY_MS + 300);
+}
+
 function celebrate(){
+  if (partyOn) return;
   stopIdle(); busy = true; clearTimeout(idleTimer); clearTimeout(busyTimer);
   busyTimer = setTimeout(() => { busy = false; scheduleIdle(); }, 7800);
   const mode = forcedFx || FX[fxIdx++ % FX.length];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (mode === 'santa' || reduce){ const svg = document.querySelector('.stall svg'); shakeStall(4600); flag(svg, 'vendor-on', 4600); }
+  if (goalOn && !reduce) addConfetti('cannon', 50);
+  if (mode === 'santa' || reduce){ shakeStall(4600); if (!goalOn) flag(stallSvg(), 'vendor-on', 4600); }
   else if (mode === 'rudolph') flag(document.body, 'fx-rudolph', 6200);
   else if (mode === 'elves'){ flag(document.body, 'fx-elves', 7400); setTimeout(() => shakeStall(2400), 2400); }
   else if (mode === 'snowman') rollHead();
 }
 
 function setProgress(raised){
-  if (!first && raised > target + 0.5) celebrate();
+  const reached = raised >= goal, justReached = reached && !goalOn;
+  if (reached !== goalOn){ goalOn = reached; stallSvg().classList.toggle('goal-on', reached); }
+  if (!first && justReached) goalParty();
+  else if (!first && raised > target + 0.5) celebrate();
   first = false; target = raised;
   const pct = Math.max(0, Math.min(1, raised / goal));
   $('fill').style.width = (pct * 100) + '%';
@@ -504,21 +713,83 @@ function setProgress(raised){
   $('goalTxt').textContent = raised >= goal ? 'Goal reached! Thank you!' : 'of ' + fmt(goal) + ' goal';
 }
 
+let base = 0, extra = 0, history = [], needsPin = false, serverOk = false, staticMode = false;
+const money = n => Math.round(n * 100) / 100;
+
+// No server (GitHub Pages, or opening the file directly)? Then the adder saves in this browser instead.
+function loadLocal(){ try { const m = JSON.parse(localStorage.getItem('mm_manual') || '{}'); extra = +m.extra || 0; history = Array.isArray(m.history) ? m.history : []; } catch(e){ extra = 0; history = []; } }
+function saveLocal(){ try { localStorage.setItem('mm_manual', JSON.stringify({ extra, history })); return true; } catch(e){ return false; } }
+function useStatic(){ if (!staticMode){ staticMode = true; loadLocal(); } base = 0; setProgress(extra); updateAdmin(); }
+function localPost(action, amount){
+  const n = parseFloat(amount);
+  if (action === 'add' && isFinite(n) && n > 0){ extra = money(extra + n); history = [...history, n].slice(-50); }
+  else if (action === 'undo' && history.length){ const last = history[history.length - 1]; history = history.slice(0, -1); extra = Math.max(0, money(extra - last)); }
+  else return;
+  $('adminMsg').textContent = saveLocal() ? '' : 'This browser would not save it (private window?).';
+  setProgress(base + extra); updateAdmin();
+}
+
+function applyServer(d){
+  serverOk = true;
+  if (d.raised !== null) base = Math.max(0, d.raised - (d.startingTotal || 0));
+  extra = d.extra || 0; history = d.history || []; needsPin = !!d.needsPin;
+  setProgress(base + extra); updateAdmin();
+}
 async function refresh(){
   let wait = 60000;
   try{
     if (demo !== null){ setProgress(parseFloat(demo) || 0); return; }
     const d = await (await fetch('/api/progress')).json();
-    goal = d.goal || goal; wait = (d.refreshSeconds || 60) * 1000;
-    if (d.raised !== null) { setProgress(d.raised - (d.startingTotal || 0)); $('status').textContent = ''; }
-    else $('status').textContent = d.error || 'Waiting for fundraising total';
-  }catch(e){ $('status').textContent = 'Offline: showing last total'; }
+    goal = d.goal || goal; wait = 5000;   // check every 5s so a second device's donations show up quickly
+    applyServer(d);
+    $('status').textContent = d.raised === null ? (d.error || 'Waiting for fundraising total') : '';
+  }catch(e){
+    if (!serverOk){ useStatic(); $('status').textContent = ''; }
+    else $('status').textContent = 'Offline: showing last total';
+  }
   setTimeout(refresh, wait);
 }
+
+// ---- manual donation adder (cash, Venmo, anything not on the NYRR page) ----
+async function post(action, amount){
+  const say = t => { $('adminMsg').textContent = t; };
+  if (!serverOk || staticMode){ localPost(action, amount); return; }
+  try{
+    const r = await fetch('/api/manual', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-pin': $('pinIn').value }, body: JSON.stringify({ action, amount }) });
+    let d = null; try { d = await r.json(); } catch(e){}
+    if (r.status === 404 || !d){ say('The server is out of date. Stop it (Ctrl+C), replace server.js with the new one, and run node server.js again.'); return; }
+    if (!r.ok){ say(d.error || 'Could not save'); return; }
+    say(''); extra = d.extra; history = d.history; setProgress(base + extra); updateAdmin();
+  }catch(e){ say('The server stopped. Restart it with node server.js.'); }
+}
+function updateAdmin(){
+  $('adminTotal').textContent = staticMode ? 'Total so far: ' + fmt(extra) + ' (saved on this device)' : 'Added by hand: ' + fmt(extra) + '. Page total: ' + fmt(base + extra);
+  $('undo').disabled = !history.length; $('pinRow').hidden = !needsPin;
+}
+function toggleAdmin(){ const a = $('admin'); a.hidden = !a.hidden; if (!a.hidden) $('adminMsg').textContent = ''; }
+async function addAndClose(v){
+  if (!(parseFloat(v) > 0)) return;
+  $('adminMsg').textContent = ''; await post('add', v);
+  if (!$('adminMsg').textContent) $('admin').hidden = true;   // close so the animation is fully visible
+}
+document.querySelectorAll('#admin [data-add]').forEach(b => b.addEventListener('click', () => addAndClose(b.dataset.add)));
+$('addCustom').addEventListener('click', () => { addAndClose($('customAmt').value); $('customAmt').value = ''; });
+$('undo').addEventListener('click', () => post('undo'));
+$('adminToggle').addEventListener('click', toggleAdmin);
+$('closeAdmin').addEventListener('click', toggleAdmin);
 refresh();
 scheduleIdle(Math.min(peekEvery, 10000));
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setTimeout(() => { flag(stallSvg(), 'twinkle', 2600); setInterval(() => flag(stallSvg(), 'twinkle', 2600), 10000); }, 4000);
+  setTimeout(() => { flag($('qr'), 'shine', 1700); setInterval(() => flag($('qr'), 'shine', 1700), 20000); }, 9000);
+}
 // testing: press D to pretend a $26 donation just came in
-addEventListener('keydown', e => { if (e.key === 'd' || e.key === 'D') setProgress(target + 26); });
+addEventListener('keydown', e => {
+  if (/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === 'd' || e.key === 'D') setProgress(target + 26);
+  if (e.key === 'g' || e.key === 'G'){ goalOn = true; stallSvg().classList.add('goal-on'); goalParty(); }
+  if (e.key === 'a' || e.key === 'A') toggleAdmin();
+});
 
 // snow: white and periwinkle dots, like the inspiration art
 (function(){
